@@ -16,3 +16,7 @@ output "config_ca" {
 output "name" {
   value = google_container_cluster.this.name
 }
+
+output "kubeconfig" {
+  value = local_sensitive_file.kubeconfig.filename
+}
