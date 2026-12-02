@@ -51,6 +51,14 @@ resource "google_container_node_pool" "this" {
   }
 }
 
+resource "local_sensitive_file" "kubeconfig" {
+  content         = module.gke_auth.kubeconfig_raw
+  filename        = abspath("${path.root}/gke-kubeconfig")
+  file_permission = "0600"
+
+  depends_on = [google_container_node_pool.this]
+}
+
 # Module to authenticate with GKE cluster using native Terraform module
 module "gke_auth" {
   depends_on = [
