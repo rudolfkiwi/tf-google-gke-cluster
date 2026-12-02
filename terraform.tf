@@ -4,5 +4,9 @@ terraform {
       source  = "hashicorp/google"
       version = ">6.35"
     }
+
+    local = {
+      source = "hashicorp/local"
+    }
   }
 }
